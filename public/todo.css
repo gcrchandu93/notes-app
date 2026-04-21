@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  font-size: 2.5em;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  color: white;
+  text-decoration: none;
+  font-size: 0.95em;
+  opacity: 0.85;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.nav-link:hover {
+  opacity: 1;
+  background: rgba(255,255,255,0.15);
+}
+
+main {
+  padding: 30px;
+}
+
+.input-section {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1em;
+  transition: border-color 0.3s;
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: #43cea2;
+  box-shadow: 0 0 5px rgba(67, 206, 162, 0.2);
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  color: white;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(67, 206, 162, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.9em;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #43cea2;
+  color: #185a9d;
+}
+
+.filter-btn.active {
+  border-color: #43cea2;
+  color: #185a9d;
+  font-weight: 600;
+}
+
+.btn-clear {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.85em;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+
+.btn-clear:hover {
+  color: #e74c3c;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+  border-radius: 6px;
+}
+
+.todo-item:hover {
+  background: #fafafa;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #43cea2;
+  flex-shrink: 0;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1em;
+  color: #333;
+  word-break: break-word;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.todo-text:hover {
+  background: #f0f0f0;
+}
+
+.todo-text.editing {
+  outline: none;
+  background: #fff;
+  border: 2px solid #43cea2;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #bbb;
+}
+
+.todo-delete {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.todo-delete:hover {
+  color: #e74c3c;
+  background: #ffeaea;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #bbb;
+}
+
+.empty-state p {
+  font-size: 1.05em;
+}
+
+.footer-count {
+  margin-top: 16px;
+  font-size: 0.85em;
+  color: #aaa;
+  text-align: right;
+}
+
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  .nav-link {
+    position: static;
+    transform: none;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+}

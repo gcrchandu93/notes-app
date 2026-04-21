@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "PowerShell(ls \"$env:APPDATA\\\\npm\" -ErrorAction SilentlyContinue; ls \"$env:ProgramFiles\\\\nodejs\" -ErrorAction SilentlyContinue; ls \"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\" -ErrorAction SilentlyContinue)",
+      "Bash(git --version)",
+      "Bash(where git *)"
+    ]
+  }
+}

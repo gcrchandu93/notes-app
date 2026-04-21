@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header style="position:relative;">
+      <h1>📝 My Notes</h1>
+      <a href="/todo.html" style="position:absolute;top:50%;right:24px;transform:translateY(-50%);color:white;text-decoration:none;font-size:.95em;opacity:.85;border:1px solid rgba(255,255,255,.5);padding:6px 14px;border-radius:20px;">✅ To-Dos</a>
+    </header>
+
+    <main>
+      <div class="input-section">
+        <input 
+          type="text" 
+          id="noteTitle" 
+          placeholder="Note title..." 
+          class="title-input"
+        >
+        <textarea 
+          id="noteContent" 
+          placeholder="Write your note here..." 
+          class="content-input"
+        ></textarea>
+        <button id="addNoteBtn" class="btn btn-primary">Add Note</button>
+      </div>
+
+      <div class="notes-section">
+        <h2>Your Notes</h2>
+        <div id="notesList" class="notes-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
